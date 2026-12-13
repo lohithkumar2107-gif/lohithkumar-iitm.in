@@ -1,0 +1,7 @@
+# old portfolio copy used only as reference while rebuilding
+portfolio/
+# local tool settings
+.claude/
+.vercel/
+Thumbs.db
+desktop.ini

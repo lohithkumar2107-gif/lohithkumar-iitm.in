@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lohith Kumar R | Embedded Systems & Hardware R&amp;D</title>
+<meta name="description" content="Lohith Kumar R — ECE (Data Science) undergraduate and Senior Technical Trainer at Falling Apple, IITM Pravartak. ESP32 flight computers, electronics hardware and experimental rocketry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Caveat:wght@500;700&family=Manrope:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("lk-intro")==="1")document.documentElement.setAttribute("data-intro","skip")}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+<canvas id="fxBg" aria-hidden="true"></canvas>
+
+<!-- Welcome intro (ported from the previous portfolio) -->
+<div class="lk-intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Lohith Kumar R's portfolio">
+  <div class="lk-aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
+  <div class="lk-vignette" aria-hidden="true"></div>
+  <button type="button" class="lk-skip" id="introSkip">Skip intro</button>
+  <div class="lk-stage" id="introStage">
+    <div class="lk-boot" id="introBoot" aria-hidden="true">
+      <svg viewBox="0 0 140 140" class="lk-ring"><circle cx="70" cy="70" r="62"/></svg>
+      <svg viewBox="0 0 140 100" class="lk-mono"><path d="M42 22 V78 H68"/><path d="M84 22 V78 M110 22 L86 52 M96 46 L112 78"/></svg>
+    </div>
+    <div class="lk-greet-stack" id="introGreet" aria-hidden="true"></div>
+    <div class="lk-welcome" id="introWelcome" hidden>
+      <h1>Welcome to my world.</h1>
+      <p>Lohith Kumar R <span aria-hidden="true">|</span> Embedded Systems &amp; Hardware R&amp;D</p>
+      <button type="button" class="lk-continue" id="introContinue">Continue <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</div>
+<button type="button" class="lk-replay" id="introReplay" hidden aria-label="Replay welcome intro">↻ Replay intro</button>
+
+<!-- Cursor word -->
+<div class="cursor-word" id="cursorWord">RESONATE</div>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+  <a href="#top" class="logo">LOHITH<sup>®</sup></a>
+  <nav class="nav-links">
+    <a href="#projects" class="roll"><span>Projects</span><span>Projects</span></a>
+    <a href="#about" class="roll"><span>About</span><span>About</span></a>
+    <a href="#capabilities" class="roll"><span>Skills</span><span>Skills</span></a>
+    <a href="#contact" class="roll" data-open-contact><span>Contact</span><span>Contact</span></a>
+  </nav>
+  <button class="nav-burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#projects">Projects</a><a href="#about">About</a><a href="#capabilities">Skills</a><a href="#contact" data-open-contact>Contact</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+    <img src="assets/portrait.webp" alt="Portrait of Lohith Kumar R" class="hero-portrait" id="heroPortrait">
+    <div class="hero-vignette"></div>
+    <div class="hero-grain"></div>
+  </div>
+
+  <div class="hero-top">
+    <div class="hero-left">
+      <div class="jp-tag"><span class="dot-pair"><i></i><i></i></span>組込みエンジニア</div>
+      <h1 class="hero-title"><span class="reveal-line"><span>Hardware R&amp;D</span></span></h1>
+      <p class="hero-address">Chennai, Tamil Nadu<br>India · Est. 2025<br>Sathyabama / IITM Pravartak</p>
+    </div>
+    <div class="hero-right">
+      <span class="hero-year">Y2K26</span>
+      <ul class="hero-services">
+        <li>Embedded</li><li>Hardware</li><li>Rocketry</li><li>Fabrication</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <h2 class="hero-headline">
+      <span class="reveal-line"><span class="red">BUILDING HARDWARE <svg class="asterisk" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg></span></span>
+      <span class="reveal-line"><span>THAT LEAVES</span></span>
+      <span class="reveal-line"><span>THE LAUNCH PAD</span></span>
+    </h2>
+  </div>
+
+  <div class="hero-side">
+    <span>Lohith Kumar R</span><span>All builds, all rights.</span>
+    <div class="barcode"></div>
+  </div>
+</section>
+
+<!-- ============ HIGHLIGHTS STRIP ============ -->
+<section class="highlights dark" aria-label="Highlights">
+  <ul class="hl-list" id="hlList"></ul>
+</section>
+
+<!-- ============ SELECTED PROJECTS ============ -->
+<section class="projects dark" id="projects">
+  <div class="section-head center">
+    <h2 class="display cream split-up">SELECTED PROJECTS</h2>
+    <p class="caps-sub">A curated selection of flight-driven hardware work.</p>
+  </div>
+
+  <div class="proj-grid">
+    <a href="#feature" class="proj-card tall" data-cursor="LAUNCH">
+      <div class="proj-media"><img src="assets/projects/abhyuday-lab.jpg" alt="Experimental rocket standing in the rocketry lab" loading="lazy" style="object-position:40% 40%"></div>
+      <div class="proj-info"><h3>Rocketry Lab</h3><span>Experimental Rocketry R&amp;D</span></div>
+    </a>
+    <a href="#feature" class="proj-card wide" data-cursor="SOLDER">
+      <div class="proj-media"><img src="assets/projects/pico-board.jpg" alt="Close-up of a microcontroller board with sensor modules" loading="lazy"></div>
+      <div class="proj-info"><h3>Payload Electronics</h3><span>Embedded Sensor Stack</span></div>
+    </a>
+    <a href="#feature" class="proj-card tall" data-cursor="INTEGRATE">
+      <div class="proj-media quad-tr"><img src="assets/projects/payload-collage.jpg" alt="Electronics stacked inside a black enclosure with an IIT Madras sticker" loading="lazy"></div>
+      <div class="proj-info"><h3>Avionics Enclosure</h3><span>Stacked Board Integration</span></div>
+    </a>
+    <a href="#feature" class="proj-card wide hover-video" data-cursor="MEASURE">
+      <div class="proj-media"><img src="assets/projects/thrust-stand.jpg" alt="Laptop running Arduino code beside a load-cell thrust test box" loading="lazy">
+        <video src="assets/projects/thrust-plot.mp4" muted loop playsinline preload="none"></video></div>
+      <div class="proj-info"><h3>Thrust Test Stand</h3><span>Load Cell · HX711 · Arduino</span></div>
+    </a>
+    <a href="#recognition" class="proj-card tall" data-cursor="WIN">
+      <div class="proj-media"><img src="assets/projects/rocket-stall.jpg" alt="Lohith presenting a black rocket at the CSTF stall, IIT Madras Open House" loading="lazy" style="object-position:57% 50%"></div>
+      <div class="proj-info"><h3>Shaastra Open House</h3><span>IIT Madras · First Place</span></div>
+    </a>
+    <a href="#experience" class="proj-card tall" data-cursor="FABRICATE">
+      <div class="proj-media"><img src="assets/projects/cstf-stall.jpg" alt="Lohith at the Central Skill Training and Fabrication Facility stall" loading="lazy" style="object-position:62% 40%"></div>
+      <div class="proj-info"><h3>CSTF Fabrication</h3><span>IIT Madras</span></div>
+    </a>
+  </div>
+
+  <a href="#feature" class="more-projects">
+    <span class="mp-track"><span>MORE PROJECTS</span><span>MORE PROJECTS</span></span>
+  </a>
+</section>
+
+<!-- ============ WORKED WITH (clients carousel) ============ -->
+<section class="clients light" id="about">
+  <div class="section-head center">
+    <h2 class="display ink split-up">WORKED WITH</h2>
+    <p class="caps-sub muted">Teams that never settled for good enough.</p>
+  </div>
+  <div class="logo-carousel" id="logoCarousel">
+    <div class="logo-item"><span class="lg lg-serif">Falling Apple</span></div>
+    <div class="logo-item"><span class="lg lg-bold"><b class="lg-mark">◆</b>IIT Madras</span></div>
+    <div class="logo-item"><span class="lg lg-cond">Pravartak</span></div>
+    <div class="logo-item"><span class="lg lg-bold"><b class="lg-mark ring"></b>Sathyabama</span></div>
+    <div class="logo-item"><span class="lg lg-cond">SHAASTRA</span></div>
+    <div class="logo-item"><span class="lg lg-bold"><b class="lg-mark sq"></b>IEEE</span></div>
+    <div class="logo-item"><span class="lg lg-serif">St. Joseph's</span></div>
+    <div class="logo-item"><span class="lg lg-cond">CSTF</span></div>
+  </div>
+  <div class="carousel-ctrl">
+    <button class="arrow-btn" id="logoPrev" aria-label="Previous">←</button>
+    <span class="hand">✋</span>
+    <button class="arrow-btn" id="logoNext" aria-label="Next">→</button>
+  </div>
+  <p class="caps-sub muted center">From classrooms to launch pads.<br>100+ schools, one consistent standard.</p>
+</section>
+
+<!-- ============ CAPABILITIES (services) ============ -->
+<section class="services light" id="capabilities">
+  <div class="label-row">
+    <div class="label"><svg class="asterisk sm" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg>Capabilities</div>
+    <div class="label-right"><span class="jp"><span class="dot-pair"><i></i><i></i></span>回路を形にする</span><span>Turning circuits into flight.</span></div>
+  </div>
+  <h2 class="stagger fill-text">
+    <span class="l1">I</span>
+    <span class="l2">BUILD CIRCUITS.</span>
+    <span class="l3">THEN I GIVE THEM</span>
+    <span class="l4">SOMEWHERE TO FLY.</span>
+  </h2>
+
+  <div class="svc-sticky-wrap" id="svcWrap">
+    <div class="svc-sticky">
+      <ul class="svc-list" id="svcList">
+        <li class="active">Embedded Systems</li>
+        <li>Electronics Hardware</li>
+        <li>CAD &amp; Design</li>
+        <li>Programming</li>
+        <li>Digital Fabrication</li>
+        <li>Development Tools</li>
+      </ul>
+      <div class="svc-stage">
+        <div class="svc-visual" id="svcVisual"><div class="svc-shape"></div></div>
+        <h3 class="svc-title" id="svcTitle">Embedded<br>Systems</h3>
+      </div>
+      <ul class="svc-sub" id="svcSub"></ul>
+      <p class="svc-note" id="svcNote"></p>
+      <div class="svc-num"><span id="svcNum">.01</span></div>
+      <div class="svc-progress"><span id="svcProg"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOGNITION ============ -->
+<section class="recognition light" id="recognition">
+  <div class="label-row">
+    <div class="label"><svg class="asterisk sm" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg>Recognition</div>
+    <div class="label-right"><span class="jp"><span class="dot-pair"><i></i><i></i></span>信頼は続く</span><span>Trust continues.</span></div>
+  </div>
+  <h2 class="stagger fill-text">
+    <span class="l1">I DIDN'T CHASE</span>
+    <span class="l2">THE RECOGNITION</span>
+    <span class="l3">THE WORK</span>
+    <span class="l4">DID THAT FOR ME</span>
+  </h2>
+
+  <div class="award-row">
+    <div class="award-card">
+      <div class="award-copy">
+        <h3>Shaastra 2026<sup>®</sup> Open House</h3>
+        <p class="award-sub">First Place — Best Performance</p>
+        <div class="award-note"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><p>Best performance by the Falling Apple team among IIT stalls at the IIT Madras Institute Open House.</p></div>
+        <a href="#feature" class="pill-btn light-pill"><span>View Project</span><i class="arr"></i></a>
+      </div>
+      <div class="badge">
+        <div class="lanyard"></div>
+        <div class="badge-card">
+          <div class="badge-top">Shaastra<br>Open<br>House</div>
+          <small>IIT Madras</small>
+          <div class="badge-logo"></div>
+          <div class="badge-bottom">First Place<br><span>2026</span></div>
+        </div>
+      </div>
+    </div>
+    <ul class="award-list">
+      <li><div><h4>Project Expo Award</h4><span>Engineering presentation &amp; innovation</span></div><em>St. Joseph's</em></li>
+      <li><div><h4>IEEE South Zone Cyber Clash</h4><span>Award recognition</span></div><em>IEEE</em></li>
+      <li><div><h4>AIU Student Coordinator</h4><span>National inter-university events</span></div><em>AIU</em></li>
+      <li><div><h4>Bass Guitarist</h4><span>University Band Team</span></div><em>Sathyabama</em></li>
+    </ul>
+  </div>
+
+  <div class="fewer">
+    <svg class="ghost-ast" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg>
+    <div class="fewer-copy">
+      <p class="fewer-lead">I take on hard problems.</p>
+      <p class="fewer-lead">Each one gets full attention.</p>
+      <p class="fewer-body">Electronics and Communication Engineering undergraduate specializing in Data Science, with hands-on experience in embedded systems, flight computer development, electronics prototyping, camera integration and hardware testing. Every build is a commitment to the thinking behind it, not just the result on launch day.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num"><span class="counter" data-to="1300">0</span><sup>+</sup></div><h4>Students Reached</h4><p>Hands-on STEM demonstrations and science outreach with the Falling Apple team.</p></div>
+    <div class="stat"><div class="stat-num"><span class="counter" data-to="100">0</span><sup>+</sup></div><h4>Schools Visited</h4><p>52–60 school and institutional outreach visits across Tamil Nadu.</p></div>
+    <div class="stat"><div class="stat-num"><span class="counter" data-to="8.33" data-dec="2">0</span></div><h4>CGPA</h4><p>B.E. Electronics &amp; Communication (Data Science), Sathyabama.</p></div>
+    <div class="stat"><div class="stat-num"><span class="counter" data-to="3">0</span></div><h4>Awards</h4><p>Shaastra first place, Project Expo award and IEEE Cyber Clash recognition.</p></div>
+  </div>
+
+  <div class="field">
+    <div class="field-head"><span>/ IN THE FIELD</span><span>(2025—2026)</span><span>Open houses, outreach and talks.</span></div>
+    <div class="field-grid">
+      <figure class="f-a"><img src="assets/projects/crowd-rocket.jpg" alt="Students gathered around a rocket demonstration" loading="lazy"><figcaption>Rocket demo · Open House</figcaption></figure>
+      <figure class="f-b"><video src="assets/projects/exhibit-kits.mp4" poster="assets/projects/exhibit-kits.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Electronics kits on show</figcaption></figure>
+      <figure class="f-c"><img src="assets/projects/kids-sim.jpg" alt="Lohith showing young visitors a rocket simulation on a laptop" loading="lazy"><figcaption>Flight simulation for young visitors</figcaption></figure>
+      <figure class="f-d"><img src="assets/projects/talk-fuel.jpg" alt="Lohith presenting a slide on rocket fuel preparation" loading="lazy"><figcaption>Talk · Fuel preparation</figcaption></figure>
+      <figure class="f-e"><img src="assets/projects/openhouse-collage.jpg" alt="Collage of moments from the IIT Madras Open House stall" loading="lazy"><figcaption>IIT Madras Open House 2026</figcaption></figure>
+      <figure class="f-f"><img src="assets/projects/thrust-curve.jpg" alt="Thrust curve plotted live in the Arduino serial plotter" loading="lazy"><figcaption>Live thrust curve</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MILESTONES (cards + journey; content in milestones.js) ============ -->
+<section class="milestones light" id="milestones">
+  <div class="label-row">
+    <div class="label"><svg class="asterisk sm" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg>Milestones</div>
+    <div class="label-right"><span class="jp"><span class="dot-pair"><i></i><i></i></span>歩んできた道</span><span>The road so far.</span></div>
+  </div>
+  <h2 class="stagger fill-text">
+    <span class="l1">EVERY MILESTONE</span>
+    <span class="l2">STARTED AS</span>
+    <span class="l3">A QUESTION</span>
+    <span class="l4">I COULDN'T IGNORE</span>
+  </h2>
+
+  <div class="ms-about" id="msAbout"></div>
+  <div id="msSections"></div>
+
+  <div class="journey">
+    <div class="ms-sec-head"><span class="ms-num">/ 06</span><h3>Journey</h3><span class="ms-count">Newest first</span></div>
+    <ol class="jr-list" id="jrList"><li class="jr-line" aria-hidden="true"><i id="jrFill"></i></li></ol>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-close" data-lb-close aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">←</button>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">→</button>
+</div>
+
+<!-- ============ SHOWREEL / FEATURE ============ -->
+<section class="showreel dark" id="feature">
+  <div class="reel-head">
+    <span>/ SHOWREEL</span><span>(2025—2026)</span><span>A cross-section of recent builds. Flight, imaging, fabrication.</span>
+  </div>
+  <div class="reel-frame" id="reelFrame">
+    <div class="reel-media">
+      <img src="assets/projects/launch-rail.jpg" alt="Black experimental rocket on its launch rail in an open field" loading="lazy">
+    </div>
+    <div class="reel-title">
+      <h2>Flight<br>Computer</h2>
+      <p>An ESP32 + Arduino Nano avionics stack built around onboard imaging, ejection control and two-stage separation.</p>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-meta">
+      <div><span>ROLE</span><p>Design<br>Electronics integration<br>Hardware assembly</p></div>
+      <div><span>STACK</span><p>ESP32<br>Arduino Nano<br>ESP32-CAM<br>Ejection mechanism</p></div>
+      <div><span>TIMEFRAME</span><p>2025 — Present</p></div>
+    </div>
+    <div class="case-block">
+      <div class="label"><svg class="asterisk sm" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg>Challenge</div>
+      <h3 class="stagger fill-text small"><span class="l1">THE PERFORMANCE</span><span class="l2">WITHOUT EXCESS</span></h3>
+      <p>Build a flight computer light enough to fly, robust enough to survive ejection, and smart enough to capture the whole flight on camera.</p>
+    </div>
+    <div class="case-block">
+      <div class="label"><svg class="asterisk sm" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg>Solution</div>
+      <h3 class="stagger fill-text small"><span class="l1">THE INTEGRATION</span></h3>
+      <ul class="tick-list">
+        <li>Designed and developed a rocket flight computer using ESP32 and Arduino Nano platforms.</li>
+        <li>Built an ESP32 camera-integrated system to capture imagery during ascent and descent.</li>
+        <li>Executed electronics integration, hardware assembly, ejection testing and two-stage separation demos.</li>
+      </ul>
+    </div>
+    <a href="mailto:lohithkumar2107@gmail.com?subject=ESP32%20Flight%20Computer" class="view-project">VIEW PROJECT <i class="arr big"></i></a>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process light">
+  <div class="label-row">
+    <div class="label"><svg class="asterisk sm" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg>Process</div>
+    <div class="label-right"><span class="jp"><span class="dot-pair"><i></i><i></i></span>考えから形へ</span><span>From thinking to form.</span></div>
+  </div>
+  <h2 class="stagger fill-text">
+    <span class="l1">I DON'T START</span>
+    <span class="l2">WITH ANSWERS</span>
+    <span class="l3">I START WITH THE</span>
+    <span class="l4">RIGHT QUESTIONS</span>
+  </h2>
+
+  <div class="steps-viewport">
+    <div class="steps" id="steps">
+      <article class="step"><div class="step-top"><h3>Research</h3><span>/ 01</span></div><p class="step-lead">Understanding the problem comes first.</p><div class="step-time"><span>Focus</span><b>Requirements</b></div><ul><li>I study the mission.</li><li>I define the payload.</li><li>I clarify the constraints.</li></ul></article>
+      <article class="step"><div class="step-top"><h3>Design</h3><span>/ 02</span></div><p class="step-lead">Circuits and CAD before solder.</p><div class="step-time"><span>Tools</span><b>EasyEDA · SolidWorks</b></div><ul><li>I map the schematic.</li><li>I model the enclosure.</li><li>I plan the power budget.</li></ul></article>
+      <article class="step"><div class="step-top"><h3>Prototype</h3><span>/ 03</span></div><p class="step-lead">Ideas tested before they fly.</p><div class="step-time"><span>Tools</span><b>PCB · 3D Print · CNC</b></div><ul><li>I assemble the hardware.</li><li>I write the firmware.</li><li>I integrate the sensors.</li></ul></article>
+      <article class="step"><div class="step-top"><h3>Test</h3><span>/ 04</span></div><p class="step-lead">What was designed is what gets flown.</p><div class="step-time"><span>Focus</span><b>Ejection · Separation</b></div><ul><li>I debug on the bench.</li><li>I run ejection tests.</li><li>I log every failure.</li></ul></article>
+      <article class="step"><div class="step-top"><h3>Launch</h3><span>/ 05</span></div><p class="step-lead">No shortcuts. No guesswork.</p><div class="step-time"><span>Focus</span><b>Flight · Imaging</b></div><ul><li>I fly exactly what was built.</li><li>I capture ascent and descent.</li><li>I launch when it's ready — not before.</li></ul></article>
+    </div>
+  </div>
+  <div class="carousel-ctrl left">
+    <button class="arrow-btn red" id="stepPrev" aria-label="Previous">←</button>
+    <button class="arrow-btn red" id="stepNext" aria-label="Next">→</button>
+  </div>
+
+  <div class="cta-strip">
+    <div>
+      <p class="caps-sub muted left">I don't pitch. I have a conversation.</p>
+      <p class="cta-big">Every build begins with a conversation. Internships, research or collaborations — no pressure.</p>
+    </div>
+    <div class="cta-person">
+      <a href="#contact" data-open-contact class="pill-btn"><span>Book a Call</span><i class="arr"></i></a>
+      <div class="person"><img src="assets/portrait.webp" alt=""><div><b>Lohith Kumar R</b><span>EMBEDDED &amp; HARDWARE R&amp;D</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="experience light" id="experience">
+  <div class="label-row">
+    <div class="label"><svg class="asterisk sm" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg>Experience</div>
+    <div class="label-right"><span class="jp"><span class="dot-pair"><i></i><i></i></span>直接担当</span><span>Handled directly.</span></div>
+  </div>
+  <h2 class="stagger fill-text">
+    <span class="l1">THE PERSON</span>
+    <span class="l2">YOU MEET</span>
+    <span class="l3">IS THE ONE</span>
+    <span class="l4">DOING THE WORK</span>
+  </h2>
+
+  <div class="founder">
+    <div class="founder-copy">
+      <p>Each build is shaped with direct hands-on oversight from the start. The thinking stays close to the hardware through every stage.</p>
+      <div class="founder-sign">
+        <img src="assets/projects/portrait-iitm.jpg" alt="Lohith Kumar R wearing an IITM trainer lanyard" loading="lazy">
+        <div><span class="signature">Lohith</span><b>Lohith Kumar R</b><small>SENIOR TECHNICAL TRAINER</small></div>
+      </div>
+    </div>
+    <div class="spector-vert">LOHITH<sup>®</sup></div>
+    <div class="years-card"><div class="yrs"><span class="counter" data-to="1300">0</span>+</div><h4>Students<br>Reached</h4><p>STEM outreach across 100+ schools with Falling Apple.</p></div>
+    <div class="clear-card"><h4>Clear Control.<br>Full Visibility.</h4><p>Schematic, firmware and test logs stay visible from the first sketch to the last launch.</p><div class="red-button"><i></i></div></div>
+  </div>
+
+  <div class="timeline">
+    <article class="tl">
+      <div class="tl-when">July 2025 — Present<br><span>Chennai</span></div>
+      <div class="tl-main"><h3>Falling Apple STEM Lab</h3><p class="tl-role">Senior Technical Trainer · Student Trainee · R&amp;D Developer</p>
+        <ul class="tick-list"><li>Research, development and prototyping across embedded systems, electronics, rocketry and physical science innovations.</li><li>Supported STEM education and hands-on demonstrations for ~1,300+ students across 100+ schools.</li><li>Technical initiatives at Falling Apple, incubated by IITM Pravartak Technologies Foundation.</li></ul></div>
+      <div class="tl-tag">R&amp;D &amp; Fabrication</div>
+    </article>
+    <article class="tl">
+      <div class="tl-when">2026<br><span>Chennai</span></div>
+      <div class="tl-main"><h3>CSTF, IIT Madras</h3><p class="tl-role">CAD, Digital Manufacturing &amp; Fabrication Training</p>
+        <ul class="tick-list"><li>Practical exposure to CAD modelling, SolidWorks, additive manufacturing, 3D printing, CNC machining and laser cutting.</li><li>Engineering prototype development and component fabrication through the Falling Apple team.</li></ul></div>
+      <div class="tl-tag">Training</div>
+    </article>
+    <article class="tl">
+      <div class="tl-when">2025 — 2029<br><span>Chennai</span></div>
+      <div class="tl-main"><h3>Sathyabama Institute of Science and Technology</h3><p class="tl-role">B.E. Electronics &amp; Communication Engineering (Data Science)</p>
+        <ul class="tick-list"><li>CGPA 8.33 / 10 · Expected graduation 2029.</li></ul></div>
+      <div class="tl-tag">Education</div>
+    </article>
+    <article class="tl">
+      <div class="tl-when">2025<br><span>Anna University Campus</span></div>
+      <div class="tl-main"><h3>Anna Gem Science Park School</h3><p class="tl-role">Higher Secondary</p>
+        <ul class="tick-list"><li>Class XII: 86.7% · Class X: 80%.</li></ul></div>
+      <div class="tl-tag">School</div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq light">
+  <div class="label-row">
+    <div class="label"><svg class="asterisk sm" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg>FAQ</div>
+    <div class="label-right"><span class="jp"><span class="dot-pair"><i></i><i></i></span>明確に答える</span><span>Clear answers.</span></div>
+  </div>
+  <h2 class="stagger fill-text">
+    <span class="l1">WHAT</span>
+    <span class="l2">YOU NEED TO KNOW</span>
+    <span class="l3">BEFORE WE START</span>
+  </h2>
+  <div class="faq-grid">
+    <div class="faq-intro"><h3>Have queries?<br>Need help?</h3><p>Answers to the most common questions about working with me.</p></div>
+    <div class="faq-list">
+      <details open><summary>What kind of opportunities are you open to?</summary><p>Embedded systems, electronics hardware development and engineering research — internships, R&amp;D projects and collaborations.</p></details>
+      <details><summary>What hardware do you work with?</summary><p>ESP32, Arduino and microcontroller platforms, camera integration and sensor interfacing, with circuit design, PCB prototyping, soldering and hardware debugging.</p></details>
+      <details><summary>Which design and CAD tools do you use?</summary><p>SolidWorks, EasyEDA, Tinkercad and Blender, plus 3D printing, CNC machining and laser cutting for fabrication.</p></details>
+      <details><summary>What do you program in?</summary><p>C, Python and MATLAB, with Git and GitHub for version control.</p></details>
+      <details><summary>What else do you do outside the lab?</summary><p>National-level event coordination as an AIU Student Coordinator, and bass guitar for the Sathyabama University Band Team.</p></details>
+      <details><summary>Which languages do you speak?</summary><p>Tamil (native), English (professional working) and Telugu (conversational).</p></details>
+    </div>
+  </div>
+  <div class="cta-strip">
+    <div>
+      <p class="caps-sub muted left">Still have questions?</p>
+      <p class="cta-big">If anything is unclear, we can walk through it together and define what makes sense for your project.</p>
+    </div>
+    <div class="cta-person">
+      <a href="#contact" data-open-contact class="pill-btn"><span>Let's talk</span><i class="arr"></i></a>
+      <div class="person"><img src="assets/portrait.webp" alt=""><div><b>Lohith Kumar R</b><span>CHENNAI, TAMIL NADU</span></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="mega-word"><span id="megaWord">LOHITH</span></div>
+  <p class="mega-tag">I LEAVE <span class="red">THE HARDWARE BETTER</span> THAN THE BRIEF</p>
+
+  <div class="foot-grid">
+    <div class="foot-news">
+      <div class="news-head"><h3>Say Hello</h3><p>Reach out for embedded, hardware or research opportunities.</p></div>
+      <form class="line-form" id="helloForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <div class="form-row"><button type="submit" class="text-btn">Send <i class="arr"></i></button><small>ONE EMAIL WHEN IT'S WORTH YOUR TIME.<br>THAT'S THE DEAL.</small></div>
+      </form>
+    </div>
+    <div class="foot-cols">
+      <div><h5>NAVIGATION</h5><a href="#top">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#capabilities">Skills</a><a href="#experience">Experience</a><a href="#milestones">Milestones</a><a href="#contact" data-open-contact>Contact</a></div>
+      <div><h5>FOCUS</h5><a href="#capabilities">Embedded</a><a href="#capabilities">Hardware</a><a href="#feature">Rocketry</a><a href="#experience">Fabrication</a></div>
+      <div class="right"><h5>SOCIAL</h5><a href="https://www.linkedin.com/in/lohith-kumar-r-225590373" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/l_o_h_i_t_h_______45" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/919363779257" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:lohithkumar2107@gmail.com">Email</a></div>
+    </div>
+    <div class="foot-about"><p><span class="red">Lohith</span> is a hardware engineer<br>based in Chennai.</p><i class="red-rule"></i><small>Design, electronics and firmware<br>handled in-house.</small></div>
+    <div class="foot-contact">
+      <a href="mailto:lohithkumar2107@gmail.com" class="mail">lohithkumar2107<span>@gmail.com</span></a>
+      <a href="tel:+919363779257" class="phone">+91 93637 79257</a>
+      <small>©2025-2026 Lohith Kumar R. All builds, all rights.</small>
+    </div>
+    <svg class="asterisk foot-ast" viewBox="0 0 40 40"><path d="M17 0h6v14.5l10.3-10.3 4.2 4.2L27.2 18.7H40v6H27.2l10.3 10.3-4.2 4.2L23 28.9V40h-6V28.9L6.7 39.2l-4.2-4.2 10.3-10.3H0v-6h12.8L2.5 8.4l4.2-4.2L17 14.5z"/></svg>
+  </div>
+  <a href="#top" class="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2c3 3 4.5 7 4.5 11l-2 3h-5l-2-3C7.5 9 9 5 12 2z"/><circle cx="12" cy="9" r="1.6"/><path d="M9.5 16 7 20l2.8-1M14.5 16 17 20l-2.8-1M12 18v4"/></svg>
+  </a>
+</footer>
+
+<!-- ============ CONTACT MODAL ============ -->
+<div class="modal" id="contactModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close aria-label="Close">✕</button>
+    <h2 class="connect">LET'S CONNECT <span class="wave">✌</span></h2>
+    <p class="modal-sub">Outline your project or opportunity and what you have in mind. I'll review it and get in touch to talk it through.</p>
+    <form class="modal-form" id="contactForm">
+      <div class="mf-left">
+        <select name="type"><option>Opportunity type</option><option>Internship</option><option>Research collaboration</option><option>Hardware project</option><option>Workshop / training</option><option>Other</option></select>
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <div class="modal-socials">
+          <a href="https://www.linkedin.com/in/lohith-kumar-r-225590373" target="_blank" rel="noopener">LINKEDIN</a>
+          <a href="https://www.instagram.com/l_o_h_i_t_h_______45" target="_blank" rel="noopener">INSTAGRAM</a>
+          <a href="https://wa.me/919363779257" target="_blank" rel="noopener">WHATSAPP</a>
+          <a href="mailto:lohithkumar2107@gmail.com">EMAIL</a>
+        </div>
+      </div>
+      <div class="mf-right">
+        <textarea name="message" placeholder="Your message" rows="4" required></textarea>
+        <div class="form-row"><button type="submit" class="text-btn big">Submit <i class="arr"></i></button><small>BY SUBMITTING, YOUR EMAIL APP<br><span class="red">OPENS WITH THE MESSAGE</span></small></div>
+        <p class="modal-note">I take on a limited number of projects at a time. If it's a fit, I'll come back with next steps.</p>
+        <div class="person"><img src="assets/portrait.webp" alt=""><div><b>Lohith Kumar R</b><span>+91 93637 79257</span></div></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="milestones.js?v=7"></script>
+<script src="main.js?v=6"></script>
+<script src="fx.js?v=2"></script>
+</body>
+</html>
